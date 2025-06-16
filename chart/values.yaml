@@ -1,0 +1,54 @@
+# (c) Copyright IBM Corporation 2025
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+# http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+operator:
+  # -- Environment variables to pass to the IBM MQ Operator (e.g. {env1: "value1",env2: "value2"})
+  env: {}
+
+  webhook:
+    # -- Name of the Kubernetes TLS secret to use to secure the validating WebHook for the IBM MQ Operator
+    secretName: "ibm-mq-operator-service-cert"
+    # -- CA bundle in the format of a base64 encoded series of one-or-more PEM encoded certificates
+    caBundle:
+
+  deployment:
+    # -- Remote repository for the IBM MQ Operator image
+    repository: "icr.io/cpopen"
+    # -- Name of the IBM MQ Operator image
+    image: "ibm-mq-operator"
+    # -- SHA value of the IBM MQ Operator image
+    sha: "sha256:0f0773b1274869cbfd66e234a44568c807040cfcbd6d83bd19f8701fe367d5c7"
+    # -- Tag value for the IBM MQ Operator image (optional - ignored when a SHA value is provided)
+    tag:
+  
+    # -- Image pull policy for the IBM MQ Operator ("IfNotPresent" / "Always" / "Never")
+    pullPolicy: "IfNotPresent"
+  
+    resources:
+      requests:
+        # -- CPU requests setting for the IBM MQ Operator
+        cpu: "1"
+        # -- Memory requests setting for the IBM MQ Operator
+        memory: "1Gi"
+      limits:
+        # -- CPU limits setting for the IBM MQ Operator
+        cpu: "1"
+        # -- Memory limits setting for the IBM MQ Operator
+        memory: "1Gi"
+  
+  # -- Install mode for the IBM MQ Operator to determine at what scope it operates ("OwnNamespace" / "AllNamespaces")
+  installMode: "OwnNamespace"
+
+  # -- Image pull secrets for the IBM MQ Operator to allow pulling from authenticated registries (e.g. ["secret1","secret2"])
+  imagePullSecrets: []
