@@ -14,8 +14,8 @@
 
 apiVersion: v2
 name: ibm-mq-operator
-version: 3.6.0
-appVersion: 3.6.0
+version: 3.7.1
+appVersion: 3.7.1
 description: "A Helm chart for deploying the IBM MQ Operator"
 kubeVersion: ">=1.26.0-0"
 type: application
@@ -29,7 +29,7 @@ keywords:
 - cloud pak
 - cloud pak for integration
 - cp4i
-home: https://www.ibm.com/docs/en/ibm-mq/9.4?topic=mq-in-containers-cloud-pak-integration
+home: https://www.ibm.com/docs/en/ibm-mq/9.4.x?topic=mq-in-containers-cloud-pak-integration
 maintainers:
 - name: IBM MQ
   email: askmessaging@uk.ibm.com

@@ -394,6 +394,36 @@
   value: cp.icr.io/cp/ibm-mqadvanced-server-integration@sha256:fbe163783ce8c6810fec13eab6279222ff9087066db1164358aedb159f0ba853
 - name: IMAGE_MQ_ADVANCED_DEV_9_4_0_11_r3
   value: icr.io/ibm-messaging/mq@sha256:f5793579f538ec48455203a868bbf4653e24a5294efcd2af50857ed1ac41b4e9
+- name: IMAGE_MQ_ADVANCED_9_4_0_12_r1
+  value: cp.icr.io/cp/ibm-mqadvanced-server@sha256:222c1500565d08d6ab4dff9c7d550ce9e12909735e699882b79632ebe00dd61d
+- name: IMAGE_MQ_ADVANCED_INTEGRATION_9_4_0_12_r1
+  value: cp.icr.io/cp/ibm-mqadvanced-server-integration@sha256:762f4f5e04c682f9ce39d6e189999fb505e373a60791f5a91fc413e4a72be014
+- name: IMAGE_MQ_ADVANCED_DEV_9_4_0_12_r1
+  value: icr.io/ibm-messaging/mq@sha256:2d5fa97b1e7f4d3d27c9afa963876172dc634ac861e3a5c5cb1cbf1e81252e15
+- name: IMAGE_MQ_ADVANCED_9_4_0_15_r1
+  value: cp.icr.io/cp/ibm-mqadvanced-server@sha256:b176cb36433bd36d504fac94c09f108a7d26e2f7e380d54c8e11b4259e349a65
+- name: IMAGE_MQ_ADVANCED_INTEGRATION_9_4_0_15_r1
+  value: cp.icr.io/cp/ibm-mqadvanced-server-integration@sha256:6b46649f0a17cf7fc6b4695168c015235ab75c129a707ccf529495ef70359acb
+- name: IMAGE_MQ_ADVANCED_DEV_9_4_0_15_r1
+  value: icr.io/ibm-messaging/mq@sha256:b5a2b1e8f5807a55dd08c55a1e6a1a65ae5c6c571330413a291f5ab31377a30d
+- name: IMAGE_MQ_ADVANCED_9_4_0_15_r2
+  value: cp.icr.io/cp/ibm-mqadvanced-server@sha256:8909c6ae558c1c0a4e1223c28a11074f8f95eccb8de18e620cca9460803c08f9
+- name: IMAGE_MQ_ADVANCED_INTEGRATION_9_4_0_15_r2
+  value: cp.icr.io/cp/ibm-mqadvanced-server-integration@sha256:7d45cb91af80f7a39a9c1a2accdb0286fef535f4ee5656725cc18d081ee3b77c
+- name: IMAGE_MQ_ADVANCED_DEV_9_4_0_15_r2
+  value: icr.io/ibm-messaging/mq@sha256:e477647d32816645adc89836f36097aa6a6ae4a5bf958157468f49eef90434c4
+- name: IMAGE_MQ_ADVANCED_9_4_0_15_r3
+  value: cp.icr.io/cp/ibm-mqadvanced-server@sha256:c6301559f641a301544b2fbc006b6f7bca05b0dc074c7bf03448a28ed7471ce2
+- name: IMAGE_MQ_ADVANCED_INTEGRATION_9_4_0_15_r3
+  value: cp.icr.io/cp/ibm-mqadvanced-server-integration@sha256:986d5ca2a977b7a4f3df5643574c258aae178ed7c080a0d920e9122419b9d263
+- name: IMAGE_MQ_ADVANCED_DEV_9_4_0_15_r3
+  value: icr.io/ibm-messaging/mq@sha256:219d537ee85f79251f48992896bb90bbcb000a8a2e77942696329925cee20cf9
+- name: IMAGE_MQ_ADVANCED_9_4_0_15_r4
+  value: cp.icr.io/cp/ibm-mqadvanced-server@sha256:2e0486ae19678451aaed43590dbf55a0418e98b572176c0ac27f2081b303df71
+- name: IMAGE_MQ_ADVANCED_INTEGRATION_9_4_0_15_r4
+  value: cp.icr.io/cp/ibm-mqadvanced-server-integration@sha256:ffd7628661b90a105dd1ce7b5eed7f400a5faaf55198debd957808fcd36bd6c9
+- name: IMAGE_MQ_ADVANCED_DEV_9_4_0_15_r4
+  value: icr.io/ibm-messaging/mq@sha256:49d72a9ea89c8df3a6661c1336ef29bb569489c458966a8b5c7faffeb7abca2a
 - name: IMAGE_MQ_ADVANCED_9_4_1_0_r1
   value: cp.icr.io/cp/ibm-mqadvanced-server@sha256:b0f0360ed8fa6ae2eeaadf34897a202193e083ccb6afa3a279238c25f5b02b49
 - name: IMAGE_MQ_ADVANCED_INTEGRATION_9_4_1_0_r1
@@ -442,3 +472,39 @@
   value: cp.icr.io/cp/ibm-mqadvanced-server-integration@sha256:0bfd68bb13e044d9370cd8e5706210d603c161ed21693051abcd0e025d031d75
 - name: IMAGE_MQ_ADVANCED_DEV_9_4_3_0_r1
   value: icr.io/ibm-messaging/mq@sha256:d12eb474412a29fecaed5605d327300393fdda4aaccb519927519af9e30661db
+- name: IMAGE_MQ_ADVANCED_9_4_3_0_r2
+  value: cp.icr.io/cp/ibm-mqadvanced-server@sha256:5bd01da84348f4ffb8b96427b6b8a4c471e63153f13e912315c3e7c9b3fffa8d
+- name: IMAGE_MQ_ADVANCED_INTEGRATION_9_4_3_0_r2
+  value: cp.icr.io/cp/ibm-mqadvanced-server-integration@sha256:534c801a22338398bfb61ae443eeb6ba84152f0fad5538e212eefab1498336ed
+- name: IMAGE_MQ_ADVANCED_DEV_9_4_3_0_r2
+  value: icr.io/ibm-messaging/mq@sha256:c2166a034f620d7479741342255968fe4076e8ce0bf45f1d67705ff1635146d5
+- name: IMAGE_MQ_ADVANCED_9_4_3_1_r1
+  value: cp.icr.io/cp/ibm-mqadvanced-server@sha256:a17b114ceeee78627149a1763f91854dd64c8c3138d8c811536c58a8ad9f4950
+- name: IMAGE_MQ_ADVANCED_INTEGRATION_9_4_3_1_r1
+  value: cp.icr.io/cp/ibm-mqadvanced-server-integration@sha256:1dbabcfea7485501c062c61f2d9d97db0557679180405438f2f6ff4c24eb5bdb
+- name: IMAGE_MQ_ADVANCED_DEV_9_4_3_1_r1
+  value: icr.io/ibm-messaging/mq@sha256:44289d89edc261e683d8fd7dab2ae36acf75de712364c356c39ba75ed338697c
+- name: IMAGE_MQ_ADVANCED_9_4_3_1_r2
+  value: cp.icr.io/cp/ibm-mqadvanced-server@sha256:c7529ac47444da3686dd95d32887a6e7453408298e21485d9a9c5a84baa6f054
+- name: IMAGE_MQ_ADVANCED_INTEGRATION_9_4_3_1_r2
+  value: cp.icr.io/cp/ibm-mqadvanced-server-integration@sha256:4824a14f0e253b235fe6ef45923e298738cc34ef6859bcc5e4ad725c7aaab55d
+- name: IMAGE_MQ_ADVANCED_DEV_9_4_3_1_r2
+  value: icr.io/ibm-messaging/mq@sha256:059b41048cc1384f7f2f0ae139ee6e58fedd9f963e631c574910121fcfd3d129
+- name: IMAGE_MQ_ADVANCED_9_4_3_1_r3
+  value: cp.icr.io/cp/ibm-mqadvanced-server@sha256:6b70da2135b19ae9d11a21191bfa060a37d954b84b7027d6e491fe9a7c61c24c
+- name: IMAGE_MQ_ADVANCED_INTEGRATION_9_4_3_1_r3
+  value: cp.icr.io/cp/ibm-mqadvanced-server-integration@sha256:8197e52805a2425b32769f8d534cc6afb7f7c7fda8c84fbd24817703a708d0fa
+- name: IMAGE_MQ_ADVANCED_DEV_9_4_3_1_r3
+  value: icr.io/ibm-messaging/mq@sha256:bfb16f3e7becdee964c0a7913c60aeefeb2bb5a06b063b7cada6a3b61bcd492c
+- name: IMAGE_MQ_ADVANCED_9_4_4_0_r1
+  value: cp.icr.io/cp/ibm-mqadvanced-server@sha256:372af169ac9ada409b99fc47f4f2f23b7ba7807542316436770b1a3b686349c6
+- name: IMAGE_MQ_ADVANCED_INTEGRATION_9_4_4_0_r1
+  value: cp.icr.io/cp/ibm-mqadvanced-server-integration@sha256:e358ebad1203f209aa639e3de1f58df5a12953e3cb4abad4bf4d491046d028a7
+- name: IMAGE_MQ_ADVANCED_DEV_9_4_4_0_r1
+  value: icr.io/ibm-messaging/mq@sha256:53b0c80992466416bb40769284a6f8484c3e5ab1bd1c8d2e37968974c706077d
+- name: IMAGE_MQ_ADVANCED_9_4_4_0_r2
+  value: cp.icr.io/cp/ibm-mqadvanced-server@sha256:e16af04c549cbe2897036aeacaa28dbef76a4c3e9a932ce4f2806f9dbfda8193
+- name: IMAGE_MQ_ADVANCED_INTEGRATION_9_4_4_0_r2
+  value: cp.icr.io/cp/ibm-mqadvanced-server-integration@sha256:8058f532f464bb744d96aea1f77dd33f4c04d6d5a553f0ca8beeaebf523bcf8d
+- name: IMAGE_MQ_ADVANCED_DEV_9_4_4_0_r2
+  value: icr.io/ibm-messaging/mq@sha256:68174da3a97a94fad862265deec952f3c0b8e3d6329a1c32c2fbc97fb34bff09

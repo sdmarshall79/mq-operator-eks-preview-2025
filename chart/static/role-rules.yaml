@@ -164,6 +164,7 @@
 - apiGroups:
   - operator.ibm.com
   resources:
+  - ibmlicensingdefinitions
   - operandrequests
   verbs:
   - create

@@ -14,8 +14,15 @@ This chart deploys an IBM MQ Operator Deployment into a namespace. The QueueMana
   - [Installation Part 1 : Pre-Req Instructions](#installation-part-1--pre-req-instructions)
   - [Installation Part 2 : Installing the Chart](#installation-part-2--installing-the-chart)
     - [Example Steps : Installing the Chart](#example-steps--installing-the-chart)
-  - [Installation Part 3 : Deploying an IBM MQ Queue Manager](#installation-part-3--deploying-an-ibm-mq-queue-manager) 
+  - [Installation Part 3 : Deploying an IBM MQ Queue Manager](#installation-part-3--deploying-an-ibm-mq-queue-manager)
     - [Example Steps : Deploying an IBM MQ Queue Manager](#example-steps--deploying-an-ibm-mq-queue-manager)
+
+### Upgrade
+  - [Upgrade Part 1 : Pre-Req Instructions](#upgrade-part-1--pre-req-instructions)
+  - [Upgrade Part 2 : Upgrading the CRD and Chart](#upgrade-part-2--upgrading-the-crd-and-chart)
+    - [Example Steps : Upgrading the CRD and Chart](#example-steps--upgrading-the-crd-and-chart)
+  - [Upgrade Part 3 : Upgrading an IBM MQ Queue Manager](#upgrade-part-3--upgrading-an-ibm-mq-queue-manager)
+    - [Example Steps : Upgrading an IBM MQ Queue Manager](#example-steps--upgrading-an-ibm-mq-queue-manager)
 
 ### Connecting to a Queue Manager
   - [Example : Deploying a Queue Manager using the IBM MQ Operator and making a mutual TLS connection from a client application](#example--deploying-a-queue-manager-using-the-ibm-mq-operator-and-making-a-mutual-tls-connection-from-a-client-application)
@@ -28,10 +35,10 @@ This chart deploys an IBM MQ Operator Deployment into a namespace. The QueueMana
 In order to secure the **validating WebHook** for the IBM MQ Operator, you must create a **Kubernetes TLS secret** in the namespace where the MQ Operator will be installed. This Kubernetes TLS secret must contain a **private key** and **public certificate**. The **Subject Alternative Name** (SAN) for the public certificate must include `ibm-mq-operator-webhook.<namespace>.svc` - where `<namespace>` is the namespace where the MQ Operator will be installed.
 
 - The default expected name for this Kubernetes TLS secret is `ibm-mq-operator-service-cert`
-- If you wish to use a different name, you must either update the value for `operator.webhook.secretName` in file `values.yaml` or use `--set operator.webhook.secretName=<your-secret-name>` when running the Helm install command
+- If you wish to use a different name, you must override the value for `operator.webhook.secretName` using `--set operator.webhook.secretName=<your-secret-name>`, or in a file using, for example, `--values overrides.yaml` when running the Helm install command.
 
 You are also required to provide the CA bundle which will be used to verify your public certificate. This should be in the format of a base64 encoded series of one-or-more PEM encoded certificates.
-- You must either update the value for `operator.webhook.caBundle` in file `values.yaml` or use `--set operator.webhook.caBundle=LS0tLS1CR...` when running the Helm install command
+- You must override the value for `operator.webhook.caBundle` using `--set operator.webhook.caBundle=LS0tLS1CR...` or in a file using, for example, `--values overrides.yaml` when running the Helm install command.
 
 ## Installation Part 2 : Installing the Chart
 
@@ -193,6 +200,130 @@ kubectl apply -f mq-quickstart.yaml -n <namespace>
 ```
 kubectl get queuemanager quickstart -n <namespace>
 ```
+
+# Upgrade
+
+### Upgrade Part 1 : Pre-Req Instructions
+
+- Ensure the installed MQ operator, and any Queue Managers, are running.
+- Ensure the local git branch is uptodate, for example by running `git fetch`, `git pull`.
+- Before updating the CRD, validate that a newer version of the CRD was not previously installed on the cluster.
+- Compared with the first preview, there have been changes to the following values fields. If you changed or overrode any of these when installing or upgrading previously, you must specify the equivalent new fields when upgrading.
+  - `operator.deployment.repository`
+  - `operator.deployment.image`
+- For all other values fields, you must specify the same fields and values specified on previous installs or upgrades. You may have previous set values by:
+  - using `--set <field=value>`
+  - using `--values <afile.yaml>`
+  - changing the original `values.yaml` (This is not recommended.)
+
+### Upgrade Part 2 : Upgrading the CRD and Chart
+
+To upgrade, first complete the pre-req instructions, then complete the following two steps from within the `chart` directory:
+
+1. Upgrade CRD
+
+    ```
+    kubectl apply --server-side --force-conflicts -f crds/queuemanagers.yaml
+    ```
+
+    > **Note**: `--force-conflicts` is only needed the first time the CRD is upgraded.
+
+2. Upgrade Helm release
+
+    a. Check the user-supplied values specified when performing the previous install or upgrade:
+
+      ```
+      helm get values ibm-mq-operator
+      ```
+
+    b. Upgrade the helm chart, specifying the same values:
+
+      ```
+      helm upgrade --reset-values ibm-mq-operator --namespace <namespace> <--set arguments> .
+      ```
+
+      > **Note**: `helm upgrade` has an alternative flag `--reset-then-reuse-values`. The flag's documented behavior is '_reset the values to the ones built into the chart, apply the last release's values and merge in any overrides from the command line via --set and -f._' This flag may reduce the likelihood of accidentally omittting previously specified values. However, the final state following upgrades using `--reset-then-reuse-values` is dependent on the initial state, so can vary for each upgrade, or for each environment.
+
+### Example Steps : Upgrading the CRD and Chart
+
+The following example steps assume the IBM MQ Operator was previously installed following the [Installation](#installation-1) instructions.
+
+To upgrade, first complete the [Upgrade Part 1 : Pre-Req Instructions](#upgrade-part-1--pre-req-instructions), and then run the following two commands:
+
+1. Upgrade CRD
+
+    ```
+    kubectl apply --server-side --force-conflicts -f crds/queuemanagers.yaml
+    ```
+
+2. Upgrade Helm chart
+
+    a. Check the user-supplied values specified when performing the previous install or upgrade:
+
+      ```
+      helm get values ibm-mq-operator
+      ```
+
+    b. Ensure you have the previously used `ca.crt` file
+
+      You must have the `ca.crt` file from the previous install or upgrade, which contains the public information about the internal certificate authority. You can retrieve the contents of the `ca.crt` file from the cluster if required, for example by changing `<namespace>` twice in the following command, then executing it:
+
+      ```
+      kubectl get ValidatingWebhookConfiguration ibm-mq-operator-webhook-<namespace> -n <namespace> -o jsonpath='{.webhooks[0].clientConfig.caBundle}' | base64 -D > ca.crt
+      ```
+
+    c. Upgrade the release
+
+      To perform the upgrade of the helm chart, change `<namespace>` in the following command, then execute it:
+
+      ```
+      helm upgrade --reset-values ibm-mq-operator --namespace <namespace> --set operator.webhook.caBundle=$(openssl x509 -in ca.crt | base64) .
+      ```
+
+      The MQ Operator will now be upgraded in your chosen namespace. Follow the instructions displayed in your terminal to validate the upgrade. The next step is to upgrade an IBM MQ Queue Manager.
+
+### Upgrade Part 3 : Upgrading an IBM MQ Queue Manager
+
+To upgrade an installed and running queue manager, update the following field of the Queue Manager YAML:
+- `spec.version`
+
+For some upgrades, you may also need to update the license.
+- `spec.license.license`
+
+See [Current license versions](https://www.ibm.com/docs/en/ibm-mq/9.4.x?topic=reference-licensing-api-references-mq-operator) for more details.
+
+To upgrade, update the field(s) in the Queue Manager yaml by, for example, running:
+
+```
+kubectl edit queuemanager <Queue Manager's metadata.name> -n <namespace>
+```
+
+### Example Steps : Upgrading an IBM MQ Queue Manager
+
+The following example steps assume an IBM MQ Queue Manager was previously installed following the [Installation Part 3 : Deploying an IBM MQ Queue Manager](#installation-part-3--deploying-an-ibm-mq-queue-manager).
+
+1. Ensure the existing `quickstart` queue manager is running:
+
+    ````
+    kubectl get qmgr quickstart -n <namespace>
+    ````
+
+2. Upgrade the Queue Manager
+
+    To upgrade the `quickstart` queue manager to 9.4.4, update the following field of the Queue Manager YAML:
+        - `spec.version: 9.4.4.0-r1`
+
+    Update the version field in the Queue Manager yaml, by running the following command:
+
+    ```
+    kubectl edit queuemanager quickstart -n <namespace>
+    ```
+
+3. Verify the Queue Manager Status
+
+    ```
+    kubectl get queuemanager quickstart -n <namespace>
+    ```
 
 # Connecting to a Queue Manager
 

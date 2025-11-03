@@ -53,6 +53,50 @@ helm install ibm-mq-operator --namespace <namespace> <--set arguments> .
 
 See [Chart Configuration](#chart-configuration) section below for information regarding configuring your IBM MQ Operator installation.
 
+## Upgrading the Chart
+
+To upgrade to the latest version, clone this repository or pull the latest commits, read the **Important Notes** below, and then issue the following **Steps** from within the `chart` directory:
+
+### Important Notes
+
+When performing an upgrade, it is essential you pay attention to the following points:
+
+- Ensure the installed MQ operator, and any Queue Managers, are running.
+- Ensure the local git branch is uptodate, for example by running `git fetch`, `git pull`.
+- Before updating the CRD, validate that a newer version of the CRD was not previously installed on the cluster.
+- Compared with the first preview, there have been changes to the following values fields. If you changed or overrode any of these when installing or upgrading previously, you must specify the equivalent new fields when upgrading.
+  - `operator.deployment.repository`
+  - `operator.deployment.image`
+- For all other values fields, you must specify the same fields and values specified on previous installs or upgrades. You may have previous set values by:
+  - using `--set <field=value>`
+  - using `--values <afile.yaml>`
+  - changing the original `values.yaml` (This is not recommended.)
+
+### Steps
+
+1. Upgrade CRD
+
+    ```
+    kubectl apply --server-side --force-conflicts -f crds/queuemanagers.yaml
+    ```
+    > **Note**: you will only need `--force-conflicts` the first time the CRD is upgraded.
+
+2. Upgrade Helm release
+
+    a. Check the user-supplied values specified when performing the previous install or upgrade:
+
+      ```
+      helm get values ibm-mq-operator
+      ```
+
+    b. Upgrade the helm chart, specifying the same values:
+
+      ```
+      helm upgrade --reset-values ibm-mq-operator --namespace <namespace> <--set arguments> .
+      ```
+
+      > **Note**: `helm upgrade` has an alternative flag `--reset-then-reuse-values`. The flag's documented behavior is '_reset the values to the ones built into the chart, apply the last release's values and merge in any overrides from the command line via --set and -f._' This flag may reduce the likelihood of accidentally omittting previously specified values. However, the final state following upgrades using `--reset-then-reuse-values` is dependent on the initial state, so can vary for each upgrade, or for each environment.
+
 ## Uninstalling the Chart
 
 To uninstall this chart, issue the following command:
@@ -76,9 +120,8 @@ kubectl delete crd/queuemanagers.mq.ibm.com
 | operator.env | object | `{}` | Environment variables to pass to the IBM MQ Operator  (e.g. `{env1: "value1",env2: "value2"}`) |
 | operator.webhook.secretName | string | `"ibm-mq-operator-service-cert"` | Name of the Kubernetes TLS secret to use to secure the validating WebHook for the IBM MQ Operator |
 | operator.webhook.caBundle | string | `nil` | CA bundle in the format of a base64 encoded series of one-or-more PEM encoded certificates |
-| operator.deployment.repository | string | `"icr.io/cpopen"` | Remote repository for the IBM MQ Operator image |
-| operator.deployment.image | string | `"ibm-mq-operator"` | Name of the IBM MQ Operator image |
-| operator.deployment.sha | string | `"sha256:0f0773b1274869cbfd66e234a44568c807040cfcbd6d83bd19f8701fe367d5c7"` | SHA value of the IBM MQ Operator image |
+| operator.deployment.repository | string | `"cpopen/ibm-mq-operator"` | Remote repository for the IBM MQ Operator image |
+| operator.deployment.sha | string | `"sha256:bbf4303fad5d4afa3f6b27cede050edc264e89e480f5f7e0f456eb1224fdc0d9"` | SHA value of the IBM MQ Operator image |
 | operator.deployment.tag | string | `nil` | Tag value for the IBM MQ Operator image (`optional - ignored when a SHA value is provided`) |
 | operator.deployment.pullPolicy | string | `"IfNotPresent"` | Image pull policy for the IBM MQ Operator (`"IfNotPresent"`/ `"Always"` / `"Never"`)) |
 | operator.deployment.resources.requests.cpu | string | `"1"` | CPU requests setting for the IBM MQ Operator |
@@ -87,6 +130,10 @@ kubectl delete crd/queuemanagers.mq.ibm.com
 | operator.deployment.resources.limits.memory | string | `"1Gi"` | Memory limits setting for the IBM MQ Operator |
 | operator.installMode | string | `"OwnNamespace"` | Install mode for the IBM MQ Operator to determine at what scope it operates (`"OwnNamespace"` / `"AllNamespaces"`) |
 | operator.imagePullSecrets | list | `[]` | Image pull secrets for the IBM MQ Operator to allow pulling from authenticated registries (e.g. `["secret1","secret2"]`) |
+| operand.repositories.integration | string | `"cp/ibm-mqadvanced-server-integration"` | Remote repository for the IBM MQ integration queue manager image |
+| operand.repositories.production | string | `"cp/ibm-mqadvanced-server"` | Remote repository for the IBM MQ production queue manager image |
+| operand.repositories.developer | string | `"ibm-messaging/mq"` | Remote repository for the IBM MQ developer queue manager image |
+| privateRegistry | string | `""` | Private registry allowing pulling of IBM MQ Operator and Queue Manager images from an alternative private registry |
 
 ## Deploying an IBM MQ Queue Manager
 
@@ -94,7 +141,7 @@ The IBM MQ Operator deploys queue manager images that are pulled from a containe
 
 > **Note**: The entitlement key is not required if only IBM MQ Advanced for Developers (Non-Warranted) queue managers are going to be deployed.
 
-To deploy a queue manager, see [Deploying and configuring queue managers using the IBM MQ Operator](https://www.ibm.com/docs/en/ibm-mq/9.4?topic=configuring-deploying-queue-managers-using-mq-operator).  Queue managers can be installed by a namespace administrator.
+To deploy a queue manager, see [Deploying and configuring queue managers using the IBM MQ Operator](https://www.ibm.com/docs/en/ibm-mq/9.4.x?topic=configuring-deploying-queue-managers-using-mq-operator).  Queue managers can be installed by a namespace administrator.
 
 **Important:** When deploying an IBM MQ queue manager on Amazon Elastic Kubernetes Service (Amazon EKS), all Red Hat OpenShift Container Platform features **MUST** be explicitly disabled as follows:
 
@@ -113,6 +160,22 @@ spec:
     ...
     route:
       enabled: false
+```
+
+## Upgrading an IBM MQ Queue Manager
+
+To upgrade an installed and running queue manager, update the following field of the Queue Manager YAML:
+- `spec.version`
+
+For some upgrades, you may also need to update the license:
+- `spec.license.license`
+
+See [Current license versions](https://www.ibm.com/docs/en/ibm-mq/9.4.x?topic=reference-licensing-api-references-mq-operator) for more details.
+
+To upgrade, update the field(s) in the Queue Manager yaml by, for example, running: 
+
+```
+kubectl edit queuemanager <Queue Manager's metadata.name> -n <namespace>
 ```
 
 ## Storage

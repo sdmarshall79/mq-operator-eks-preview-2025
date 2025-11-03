@@ -41,7 +41,7 @@ spec:
         productID: "e59925727c7643318400cbf42911c2d1"
         productMetric: "FREE"
         productChargedContainers: "All"
-        productVersion: 3.6.0
+        productVersion: 3.7.1
       labels:
         name: ibm-mq
         app.kubernetes.io/name: ibm-mq
@@ -91,7 +91,7 @@ spec:
         - name: {{ $key }}
           value: {{ $val | quote }}
         {{- end }}
-{{ $.Files.Get "static/image-digests-mq.yaml" | indent 8 }}
+{{ include "ibm-mq-operator.qm-envs" . | indent 8 }}
 {{ $.Files.Get "static/image-digests-od.yaml" | indent 8 }}
         - name: WATCH_NAMESPACE
           value: {{ if eq .Values.operator.installMode "AllNamespaces" }}""{{ else }}{{ .Release.Namespace }}{{ end }}
